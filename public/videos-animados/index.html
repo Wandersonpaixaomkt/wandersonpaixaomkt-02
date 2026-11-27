@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AVEX · Vídeos animados para anúncios</title>
+  <meta name="description" content="Vídeos animados de 15 segundos a 1 minuto para divulgar seu negócio, produto ou oferta. Veja vídeos já produzidos e fale com a AVEX pelo WhatsApp.">
+  <meta name="theme-color" content="#0D0D0C">
+  <meta property="og:title" content="Seu negócio em um vídeo que chama atenção · AVEX">
+  <meta property="og:description" content="Roteiro, narração e animação. Entrega em até 24 horas após o pagamento.">
+  <link rel="canonical" href="https://avexmkt.com.br/videos-animados/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avexmkt.com.br/videos-animados/">
+  <meta property="og:image" content="https://avexmkt.com.br/videos-animados/media/capa-16x9.jpg">
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/avex-icon.png">
+  <link rel="preload" href="fonts/Sora-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="model-b">
+  <header class="header">
+    <div class="wrap header__inner">
+      <img class="logo" src="img/logo-avex-site.png" alt="AVEX" width="110" height="32">
+      <a class="btn btn--sm" data-wa="euQuero" href="#" target="_blank" rel="noopener">EU QUERO</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TÍTULO + VÍDEO + BOTÃO -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <p class="mono label label--center reveal">avex ads · vídeos animados para anúncios</p>
+        <h1 class="reveal">Seu negócio, produto ou oferta em um <span class="accent">vídeo</span> que chama atenção.</h1>
+        <p class="lead reveal">Conte o que você quer divulgar. Nós cuidamos do roteiro, da narração e da animação para apresentar sua ideia com clareza.</p>
+
+        <figure class="player reveal" id="player">
+          <video id="promoVideo" controls playsinline preload="metadata"></video>
+          <button class="player__play" id="playBtn" type="button" aria-label="Reproduzir vídeo com som">
+            <span class="player__icon" aria-hidden="true">▶</span>
+            <span class="mono">assistir · 26 s</span>
+          </button>
+        </figure>
+
+        <div class="hero__cta reveal">
+          <a class="btn btn--lg btn--xl" data-wa="euQuero" href="#" target="_blank" rel="noopener">EU QUERO <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="mono hero__facts">15 s a 1 min de duração · entrega em até 24 h após o pagamento</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VÍDEOS JÁ FEITOS -->
+    <section class="section works" id="videos">
+      <div class="wrap">
+        <div class="works__head reveal">
+          <div>
+            <p class="mono label">02 — vídeos já feitos</p>
+            <h2>Assista a alguns vídeos que já produzimos.</h2>
+          </div>
+          <div class="works__nav" aria-label="Navegar pelos vídeos">
+            <button class="icon-round" type="button" data-scroll="-1" aria-label="Vídeos anteriores">←</button>
+            <button class="icon-round" type="button" data-scroll="1" aria-label="Próximos vídeos">→</button>
+          </div>
+        </div>
+      </div>
+      <ul class="works__row" id="worksRow" aria-label="Vídeos já produzidos"></ul>
+      <div class="wrap works__cta reveal">
+        <a class="btn btn--lg btn--xl" data-wa="euQuero" href="#" target="_blank" rel="noopener">EU QUERO UM VÍDEO ASSIM <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 3. PRAZO E CHAMADA FINAL -->
+    <section class="section final">
+      <div class="wrap final__inner reveal">
+        <p class="mono label">03 — prazo</p>
+        <h2>Seu vídeo pode ficar pronto em até <span class="accent">24 horas</span> após o pagamento.</h2>
+        <p class="body">Envie as informações do que você quer divulgar e continue o atendimento pelo WhatsApp.</p>
+        <a class="btn btn--lg btn--xl" data-wa="euQuero" href="#" target="_blank" rel="noopener">EU QUERO <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="img/logo-avex-site.png" alt="AVEX" width="88" height="26" loading="lazy">
+      <span class="mono">avex ads · produção de vídeo animado</span>
+    </div>
+  </footer>
+
+  <!-- WhatsApp fixo, acompanha a rolagem -->
+  <a class="wa-float" data-wa="flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <span class="wa-float__icon" aria-hidden="true"></span>
+    <span class="wa-float__text">Fale no WhatsApp</span>
+  </a>
+
+  <!-- Player dos vídeos já feitos -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewer__box">
+      <button class="viewer__close" type="button" id="viewerClose" aria-label="Fechar vídeo">×</button>
+      <video id="viewerVideo" controls playsinline preload="none"></video>
+      <div class="viewer__bar">
+        <p class="viewer__title" id="viewerTitle"></p>
+        <a class="btn btn--block" id="viewerCta" href="#" target="_blank" rel="noopener">EU QUERO UM VÍDEO ASSIM</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="modelo-b.js"></script>
+</body>
+</html>

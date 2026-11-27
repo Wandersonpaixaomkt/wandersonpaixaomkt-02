@@ -59,6 +59,13 @@ Project notes for AI coding agents working in this repository.
   itself. Keep that copy step so automatic GitHub deployments update the subdomain.
   Diagnostic links and canonical metadata use `DIAGNOSTIC_URL` in `src/routes/index.tsx`.
 
+- `public/videos-animados/` is a standalone static landing page (plain HTML/CSS/JS,
+  not part of the React app), served at `https://avexmkt.com.br/videos-animados/`.
+  Apache serves it as a real folder, so the SPA fallback never touches it. Its
+  WhatsApp number, videos and messages live in `public/videos-animados/config.js`.
+  Its own `.htaccess` shortens the cache because its files are not hashed. It is
+  excluded from the `dist/sada` copy.
+
 - Components live in `src/components/`; shadcn primitives in `src/components/ui/`.
 - Utility helpers in `src/lib/`, hooks in `src/hooks/`.
 - Routes in `src/routes/`, generated tree in `src/routeTree.gen.ts` (do not edit by hand).

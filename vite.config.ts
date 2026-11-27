@@ -84,9 +84,12 @@ function inProcessSpaShell(): Plugin {
     // SPA shell and public assets in every GitHub deployment as well.
     const subdomainOut = path.join(clientOut, "sada");
     await mkdir(subdomainOut, { recursive: true });
+    // `videos-animados` is a standalone page of the main domain only; copying
+    // its videos into the subdomain would double the deploy size.
+    const mainOnly = new Set(["sada", ".server", "videos-animados"]);
     const entries = await readdir(clientOut);
     for (const entry of entries) {
-      if (entry === "sada" || entry === ".server" || entry.startsWith("._")) continue;
+      if (mainOnly.has(entry) || entry.startsWith("._")) continue;
       await cp(path.join(clientOut, entry), path.join(subdomainOut, entry), { recursive: true });
     }
     // Render this shell for /diagnostico so its initial HTML has the
