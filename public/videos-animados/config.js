@@ -9,8 +9,8 @@ window.CONFIG = {
 
   // Vídeo principal das páginas
   video: {
-    horizontal: { src: "media/avex-video-animado-16x9.mp4", poster: "media/capa-16x9.jpg" },
-    vertical: { src: "media/avex-video-animado-9x16.mp4", poster: "media/capa-9x16.jpg" }
+    horizontal: { src: "media/avex-apresentacao-16x9.mp4", poster: "media/capa-apresentacao-16x9.jpg" },
+    vertical: { src: "media/avex-apresentacao-9x16.mp4", poster: "media/capa-apresentacao-9x16.jpg" }
   },
 
   // Vídeos já feitos (modelo B). Para trocar, edite a lista: título, duração, arquivo e capa.
