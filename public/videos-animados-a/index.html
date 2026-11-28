@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVEX · Vídeos animados para anúncios</title>
+  <meta name="description" content="Vídeos animados de 15 segundos a 1 minuto para divulgar seu negócio, produto ou oferta. Roteiro, narração e animação, com entrega em até 24 horas após o pagamento.">
+  <meta name="theme-color" content="#0D0D0C">
+  <meta property="og:title" content="Seu negócio em um vídeo que chama atenção · AVEX">
+  <meta property="og:description" content="Roteiro, narração e animação. Entrega em até 24 horas após o pagamento.">
+  <link rel="canonical" href="https://avexmkt.com.br/videos-animados-a/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avexmkt.com.br/videos-animados-a/">
+  <meta property="og:image" content="https://avexmkt.com.br/videos-animados-a/media/capa-apresentacao-16x9.jpg">
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/avex-icon.png">
+  <link rel="preload" href="fonts/Sora-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#planos">Pular para os planos</a>
+
+  <header class="header">
+    <div class="wrap header__inner">
+      <img class="logo" src="img/logo-avex-site.png" alt="AVEX" width="110" height="32">
+      <a class="btn btn--sm" href="#planos">Ver planos</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TÍTULO + VÍDEO + BOTÃO -->
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <p class="mono label label--center reveal">avex ads · vídeos animados para anúncios</p>
+        <h1 class="reveal">Seu negócio, produto ou oferta em um <span class="accent">vídeo</span> que chama atenção.</h1>
+        <p class="lead reveal">Conte o que você quer divulgar. Nós cuidamos do roteiro, da narração e da animação para apresentar sua ideia com clareza.</p>
+
+        <figure class="player reveal" id="player">
+          <video id="promoVideo" controls playsinline preload="metadata"></video>
+          <button class="player__play" id="playBtn" type="button" aria-label="Reproduzir vídeo com som">
+            <span class="player__icon" aria-hidden="true">▶</span>
+            <span class="mono">assistir · 1 min 41 s</span>
+          </button>
+        </figure>
+
+        <div class="hero__cta reveal">
+          <a class="btn btn--lg" href="#planos">Quero meu vídeo <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLANOS -->
+    <section class="section form-sec" id="planos">
+      <div class="wrap plans-wrap">
+        <div class="form-intro reveal">
+          <h2>Escolha seu plano</h2>
+          <p class="body">Escolha o plano, informe seus dados e continue o atendimento pelo WhatsApp.</p>
+        </div>
+        <ul class="plans" id="plansList" aria-label="Planos de vídeo animado"></ul>
+      </div>
+    </section>
+
+    <!-- 3. PRAZO E CHAMADA FINAL -->
+    <section class="section final">
+      <div class="wrap final__inner reveal">
+        <h2>Seu vídeo pode ficar pronto em até <span class="accent">24 horas</span> após o pagamento.</h2>
+        <p class="body">Envie as informações do que você quer divulgar e continue o atendimento pelo WhatsApp.</p>
+        <a class="btn btn--lg" href="#planos">Escolher meu plano <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="img/logo-avex-site.png" alt="AVEX" width="88" height="26" loading="lazy">
+      <span class="mono">avex ads · produção de vídeo animado</span>
+    </div>
+  </footer>
+
+
+  <!-- Dados do cliente, depois de escolher o plano -->
+  <dialog class="order" id="orderDialog" aria-labelledby="orderTitle">
+    <form class="order__box" id="contactForm" novalidate>
+      <button class="order__close" type="button" id="orderClose" aria-label="Fechar">×</button>
+      <p class="mono label label--dark">plano escolhido</p>
+      <div class="order__plan">
+        <h2 id="orderTitle"></h2>
+        <p class="order__price" id="orderPrice"></p>
+      </div>
+      <p class="order__intro">Informe seus dados para continuar pelo WhatsApp.</p>
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" autocomplete="name" required aria-describedby="nome-err">
+        <p class="err" id="nome-err"></p>
+      </div>
+      <div class="field">
+        <label for="whatsapp">Telefone com WhatsApp</label>
+        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required aria-describedby="whatsapp-err">
+        <p class="err" id="whatsapp-err"></p>
+      </div>
+      <div class="field field--optional">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@empresa.com.br">
+      </div>
+      <p class="order__status" id="orderStatus" role="status"></p>
+      <button class="btn btn--lg btn--block btn--wa" type="submit" id="orderSubmit">Enviar pelo WhatsApp</button>
+      <p class="form__foot">Abrimos o WhatsApp com seus dados e o plano já escritos. A mensagem só é enviada quando você confirmar por lá.</p>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
